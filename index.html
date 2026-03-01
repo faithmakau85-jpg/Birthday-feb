@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 19th Kanjaaaa! ❤️</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            background: radial-gradient(circle at center, #990000 0%, #220000 100%);
+            color: white;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Massive Red Heading */
+        h1 {
+            font-size: 5.5rem; 
+            color: #ff4d4d;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ffffff;
+            margin-top: 50px;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .message {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 20px auto;
+            line-height: 1.5;
+            color: #ffcccc;
+            font-style: italic;
+            padding: 0 15px;
+        }
+
+        /* The Photo Carousel */
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 30px;
+            max-width: 95%;
+            margin: 0 auto;
+            scrollbar-width: none; 
+        }
+
+        .carousel::-webkit-scrollbar { display: none; }
+
+        .carousel img {
+            width: 300px;
+            height: 420px;
+            object-fit: cover;
+            border: 6px solid #ff4d4d;
+            border-radius: 25px;
+            scroll-snap-align: center;
+            flex-shrink: 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            background-color: #330000;
+        }
+
+        /* Magic Button */
+        .magic-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.6rem;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 0 30px #ff0000;
+            margin: 25px 0;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .magic-btn:hover {
+            transform: scale(1.1);
+            background: #ff0000;
+        }
+
+        /* Floating Balloons */
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            font-size: 50px;
+            animation: floatUp 12s linear infinite;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-130vh) rotate(25deg); }
+        }
+
+        #video-container { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="video-container">
+        <iframe id="player" width="0" height="0" 
+        src="https://www.youtube.com/embed/HpphFd_mzXE?enablejsapi=1" 
+        frameborder="0"></iframe>
+    </div>
+
+    <div class="balloon" style="left: 5%; animation-delay: 0s;">🎈</div>
+    <div class="balloon" style="left: 25%; animation-delay: 4s;">🎈</div>
+    <div class="balloon" style="left: 50%; animation-delay: 2s;">🎈</div>
+    <div class="balloon" style="left: 75%; animation-delay: 6s;">🎈</div>
+    <div class="balloon" style="left: 90%; animation-delay: 1s;">🎈</div>
+
+    <h1>Happy 19th, Kanjaaaa! ❤️</h1>
+    
+    <p class="message">
+        "Happy Birthday to my favorite ray of sunshine! <br>
+        a friend like you...a warm,familiar smile that could never be replaced."
+    </p>
+
+    <button class="magic-btn" onclick="startSurprise()">✨ Press for Magic ✨</button>
+
+    <div class="carousel">
+        <img src="pic1.jpeg" alt="Memory 1">
+        <img src="pic2.jpeg" alt="Memory 2">
+        <img src="pic3.jpeg" alt="Memory 3">
+        <img src="pic4.jpeg" alt="Memory 4">
+    </div>
+
+    <p style="color: #ff4d4d; font-weight: bold; margin-top: 15px;">⬅ Swipe through the photos ➡</p>
+
+    <script>
+        // Load YouTube API
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var ytPlayer;
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('player');
+        }
+
+        function startSurprise() {
+            // 1. Play "Photograph"
+            if (ytPlayer) {
+                ytPlayer.playVideo();
+            }
+
+            // 2. Launch Red and Gold Confetti
+            var duration = 5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 4,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#ff0000', '#ffd700']
+              });
+              confetti({
+                particleCount: 4,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#ff0000', '#ffd700']
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+        }
+    </script>
+</body>
+</html>
